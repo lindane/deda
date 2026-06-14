@@ -6,6 +6,7 @@ from io import BytesIO
 from wand.image import Image as WandImage
 from libdeda.pattern_handler import Pattern4, TDM
 from libdeda.print_parser import PrintParser, comparePrints
+from libdeda.cmyk_to_rgb import WHITE
 from libdeda.privacy import cleanScan, createCalibrationpage, AnonmaskApplierTdm, calibrationScan2Anonmask, AnonmaskApplier
 
 
@@ -42,6 +43,9 @@ class TestTDM(unittest.TestCase):
         
     def test_equal(self):
         self.assertTrue(createTdm() == createTdm())
+
+    def test_white_constant(self):
+        self.assertEqual(WHITE[2], 255)
         
 
 class TestPrivacy(unittest.TestCase):
