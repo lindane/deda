@@ -44,6 +44,10 @@ CALIBRATION_MARKERS = [(x,y)
     for y in [0+EDGE_MARGIN, CALIBRATIONPAGE_SIZE[1]/72-EDGE_MARGIN]]
 
 
+def calibration_page_size():
+    return CALIBRATIONPAGE_SIZE
+
+
 def createCalibrationpage():
     """
     Create the calibration page according to the global parameters and return

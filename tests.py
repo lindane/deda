@@ -6,7 +6,7 @@ from io import BytesIO
 from wand.image import Image as WandImage
 from libdeda.pattern_handler import Pattern4, TDM
 from libdeda.print_parser import PrintParser, comparePrints
-from libdeda.privacy import cleanScan, createCalibrationpage, AnonmaskApplierTdm, calibrationScan2Anonmask, AnonmaskApplier
+from libdeda.privacy import cleanScan, createCalibrationpage, AnonmaskApplierTdm, calibrationScan2Anonmask, AnonmaskApplier, calibration_page_size
 
 
 def createTdm(serial=123456, hour=11):
@@ -56,6 +56,11 @@ class TestPrivacy(unittest.TestCase):
     def test_anonapplyTdm(self):
         self.assertTrue(len(AnonmaskApplierTdm(self.tdm).apply(None)) > 0)
     
+    def test_calibration_page_size(self):
+        result = calibration_page_size()
+        self.assertIsInstance(result, tuple)
+        self.assertEqual(len(result), 2)
+
     def test_calibrationpage(self):
         self.assertTrue(len(createCalibrationpage()) > 0)
         
