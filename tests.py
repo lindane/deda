@@ -4,7 +4,7 @@
 import unittest
 from io import BytesIO
 from wand.image import Image as WandImage
-from libdeda.pattern_handler import Pattern4, TDM
+from libdeda.pattern_handler import Pattern4, TDM, get_pattern_names
 from libdeda.print_parser import PrintParser, comparePrints
 from libdeda.privacy import cleanScan, createCalibrationpage, AnonmaskApplierTdm, calibrationScan2Anonmask, AnonmaskApplier
 
@@ -132,6 +132,13 @@ class TestPrintParser(unittest.TestCase):
     
     
         
+class TestPatternNames(unittest.TestCase):
+
+    def test_get_pattern_names(self):
+        names = get_pattern_names()
+        self.assertTrue(len(names) > 0)
+
+
 if __name__ == "__main__":
     unittest.main()
     
