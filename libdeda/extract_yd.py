@@ -874,7 +874,11 @@ def matrix2str(matrix):
         return out
 
 def array2str(a):
-    return "".join([str(int(digit)) for digit in a.flatten()])        
+    return "".join([str(int(digit)) for digit in a.flatten()])
+
+def count_matrix_dots(matrix):
+    """Return the number of elements equal to 1 in @matrix."""
+    return int(np.sum(matrix == 1))        
 
 def rotateImage(image, angle, interpolation=cv2.INTER_LINEAR):
     """ source: https://stackoverflow.com/questions/9041681/opencv-python-rotate-image-by-x-degrees-around-specific-point """

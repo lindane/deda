@@ -3,10 +3,12 @@
 
 import unittest
 from io import BytesIO
+import numpy as np
 from wand.image import Image as WandImage
 from libdeda.pattern_handler import Pattern4, TDM
 from libdeda.print_parser import PrintParser, comparePrints
 from libdeda.privacy import cleanScan, createCalibrationpage, AnonmaskApplierTdm, calibrationScan2Anonmask, AnonmaskApplier
+from libdeda.extract_yd import count_matrix_dots
 
 
 def createTdm(serial=123456, hour=11):
@@ -132,6 +134,17 @@ class TestPrintParser(unittest.TestCase):
     
     
         
+class TestCountMatrixDots(unittest.TestCase):
+
+    def test_count(self):
+        m = np.array([[1, 0, 1], [0, 1, 0.5]])
+        self.assertEqual(count_matrix_dots(m), 3)
+
+    def test_no_dots(self):
+        m = np.array([[0, 0], [0.5, 0]])
+        self.assertEqual(count_matrix_dots(m), 0)
+
+
 if __name__ == "__main__":
     unittest.main()
     
