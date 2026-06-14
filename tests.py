@@ -7,6 +7,7 @@ from wand.image import Image as WandImage
 from libdeda.pattern_handler import Pattern4, TDM
 from libdeda.print_parser import PrintParser, comparePrints
 from libdeda.privacy import cleanScan, createCalibrationpage, AnonmaskApplierTdm, calibrationScan2Anonmask, AnonmaskApplier
+from libdeda.cmyk_to_rgb import WHITE
 
 
 def createTdm(serial=123456, hour=11):
@@ -132,6 +133,12 @@ class TestPrintParser(unittest.TestCase):
     
     
         
+class TestCmykToRgb(unittest.TestCase):
+
+    def test_white_third_component(self):
+        self.assertEqual(WHITE[2], 255)
+
+
 if __name__ == "__main__":
     unittest.main()
     
