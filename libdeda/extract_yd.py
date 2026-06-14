@@ -859,6 +859,11 @@ class YellowDotsXposer(YellowDotsXposerBasic):
         #import ipdb;ipdb.set_trace()
         
         
+def count_matrix_dots(matrix):
+    """ Return the number of elements equal to 1 in @matrix. """
+    return int(np.sum(matrix == 1))
+
+
 def matrix2str(matrix):
         """ Create yellow dots string representation """
         out = "\n\n"
