@@ -113,6 +113,11 @@ class TestPrintParser(unittest.TestCase):
         pp = PrintParser(self.png,ydxArgs=dict(inputDpi=300))
         self.assertTrue(round(pp.tdm.xoffset,3) == round(self.xoffset,3))
         self.assertTrue(round(pp.tdm.yoffset,3) == round(self.yoffset,3))
+
+    def test_valid_matrix_count(self):
+        pp = PrintParser(self.png,ydxArgs=dict(inputDpi=300))
+        self.assertEqual(pp.valid_matrix_count(), len(pp.validMatrices))
+        self.assertGreater(pp.valid_matrix_count(), 0)
     
     def test_compareDifferent(self):
         printers, errors, identical = comparePrints(

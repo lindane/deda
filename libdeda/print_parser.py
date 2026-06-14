@@ -183,6 +183,10 @@ class PrintParser(object):
     for tdm in self.getAllValidTdms():
         if tdm.decode()["raw"] == self.tdm.decode()["raw"]: yield tdm
   
+  def valid_matrix_count(self):
+    """Returns the number of valid matrices"""
+    return len(self.validMatrices)
+
   def getValidMatrixFromSheet(self):
     """
     Returns the valid TDM from list
