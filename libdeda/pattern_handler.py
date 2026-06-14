@@ -605,8 +605,13 @@ class Pattern5(_AbstractPattern):
 
 
 patterns = {name:cls()
-    for name, cls in globals().items() 
+    for name, cls in globals().items()
     if name.startswith("Pattern")}
+
+
+def get_pattern_names():
+    """Return a list of all pattern names."""
+    return list(patterns.keys())
 
 
 class TDM(_AligningMixin):
