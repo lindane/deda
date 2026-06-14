@@ -464,6 +464,10 @@ class ScanCleaner(ImgProcessingMixin):
         return cv2.imencode(outformat, self.im)[1]
 
 
+def calibration_page_size():
+    return CALIBRATIONPAGE_SIZE
+
+
 def cleanScan(imbin,*args,**xargs):
     return ScanCleaner(imbin)(*args,**xargs)
     
